@@ -4,26 +4,27 @@ import (
 	"karin/internal/types"
 	"karin/internal/constants"
 	"errors"
-	"fmt"
 )
 
 type ROM struct {
-	Size 			uint16
-	Memory 			[]uint8
+	S 				types.Size
+	Memory 			[]byte
 }
 
 func (rom* ROM) Init() {
-	rom.Size = 32 * 1024 // 32 KB
-	rom.Memory = make([]uint8, rom.Size)
+	rom.S = types.Size(32 * 1024) // 32 KB
+	rom.Memory = make([]byte, uint32(rom.S))
 }
 
-func (rom ROM) WriteCall(addr types.Addr, data []uint8) (error) {
+func (rom *ROM) Size() (types.Size) {
+	return rom.S
+}
+
+func (rom *ROM) WriteCall(addr types.Addr, data []byte) (error) {
 	return errors.New(constants.ForbiddenOperation)
 }
 
-func (rom ROM) ReadCall(addr types.Addr, amount uint8) ([]uint8, error) {
-	fmt.Println("ROM ReadCall called on", addr, amount)
-
+func (rom *ROM) ReadCall(addr types.Addr, amount uint8) ([]byte, error) {
 	// amount of data can only be 1,2,4 bytes at a time
 	if amount > 4 || amount == 3 || amount == 0 {
 		return nil, errors.New(constants.AmountIsWrong)

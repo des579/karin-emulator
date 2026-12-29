@@ -5,7 +5,7 @@ import (
 )
 
 type Bus interface {
-	WriteCall(addr types.Addr, data []uint8) (error)
-	ReadCall(addr types.Addr, amount uint8) ([]uint8, error)
+	WriteCall(addr types.Addr, data []byte) (error)
+	ReadCall(addr types.Addr, amount uint8) ([]byte, error)
 }
 

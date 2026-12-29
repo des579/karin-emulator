@@ -1,5 +1,6 @@
 package types
 
 
-type Addr uint64
+type Addr uint32
+type Size uint32
 
